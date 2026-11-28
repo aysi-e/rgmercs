@@ -1510,6 +1510,11 @@ function Casting.MemorizeSpell(gem, spell, waitSpellReady, maxWait)
         end
     end
 
+    -- make sure we don't already have this spell memorized in a different slot
+    if me.Gem(spell)() and me.Gem(spell)() ~= gem then
+            interrupted = not Compatibility.unmemGem(me.Gem(spell)())
+    end
+
     -- make sure the gem is available
     interrupted = not Compatibility.unmemGem(gem)
     local spellName = mq.TLO.Spell(spell).Name()
