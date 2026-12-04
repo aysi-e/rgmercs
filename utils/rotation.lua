@@ -465,15 +465,6 @@ function Rotation.ApplyEntryOrder(entryList, savedOrder)
     for i, k in ipairs(keyed) do entryList[i] = k.entry end
 end
 
-function Rotation.printTable(table)
-    if # table == 0 then
-        Logger.log_info("table is empty")
-    end
-    for key, value in pairs(table) do
-        Logger.log_info("%s: %s", key, value)
-    end
-end
-
 --- Builds and returns a resolvedActionMap by calling GetBestItem, GetBestSpell,
 --- and GetBestAA for each entry in itemSets, abilitySets, and aaSets.
 ---@param itemSets table Map of set name → array of item names.
@@ -481,8 +472,6 @@ end
 ---@param aaSets table|nil Map of set name → array of AA names.
 ---@return table Map of set name → resolved spell/item/AA.
 function Rotation.ResolveActions(itemSets, abilitySets, aaSets)
-    Logger.log_info("abilitySets")
-    Tables.PrintTable(abilitySets)
     local resolvedActionMap = {}
 
     -- Map AbilitySet Items and Load Them
