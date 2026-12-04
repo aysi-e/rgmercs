@@ -73,17 +73,17 @@ Globals.UserModuleManifest            = {}
 
 Globals.Constants                     = {}
 
-Globals.Constants.DefaultEmuServers   = Set.new({ "Project Lazarus", "EQ Might", })
+Globals.Constants.DefaultEmuServers   = Set.new({ "Empty", })
 Globals.Constants.LootModuleTypes     = { 'None', 'LootNScoot', 'SmartLoot', }
 Globals.Constants.RGCasters           = Set.new({ "BRD", "BST", "CLR", "DRU", "ENC", "MAG", "NEC", "PAL", "RNG", "SHD",
     "SHM", "WIZ", })
 Globals.Constants.RGMelee             = Set.new({ "BRD", "SHD", "PAL", "WAR", "ROG", "BER", "MNK", "RNG", "BST", })
 Globals.Constants.RGHybrid            = Set.new({ "SHD", "PAL", "RNG", "BST", "BRD", })
-Globals.Constants.RGTank              = Set.new({ "WAR", "PAL", "SHD", })
-Globals.Constants.RGHealer            = Set.new({ "CLR", "DRU", "SHM", })
+Globals.Constants.RGTank              = Set.new({ "WAR", "PAL", "SHD", "BRD" })
+Globals.Constants.RGHealer            = Set.new({ "CLR", "DRU", "SHM", "BRD" })
 Globals.Constants.AllClasses          = { "BER", "BRD", "BST", "CLR", "DRU", "ENC", "MAG", "MNK", "NEC", "PAL", "RNG", "ROG", "SHD", "SHM", "WAR", "WIZ", }
 Globals.Constants.AllClassesSet       = Set.new(Globals.Constants.AllClasses)
-Globals.Constants.RGPetClass          = Set.new({ "BST", "NEC", "MAG", "SHM", "ENC", "SHD", })
+Globals.Constants.RGPetClass          = Set.new({ "BST", "NEC", "MAG", "SHM", "ENC", "SHD", "BRD" })
 Globals.Constants.RGNotMezzedAnims    = Set.new({ 1, 5, 6, 27, 43, 44, 45, 80, 82, 112, 134, 135, })
 Globals.Constants.ModRods             = { "Transvergence", "Modulation", "Modulating Rod", "Azure Mind Crystal", }
 Globals.Constants.ModRodUse           = { "Never", "Combat", "Anytime", }

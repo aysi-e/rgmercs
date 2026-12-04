@@ -98,15 +98,7 @@ Config.DefaultConfig                                     = {
         DisplayName = "Class Config Dir",
         Type = "Custom",
         Default = function()
-            local server = "Live"
-            if Globals.BuildType:lower() == "emu" then
-                if Globals.Constants.DefaultEmuServers:contains(Globals.CurServer) then
-                    server = Globals.CurServer
-                elseif Globals.CurServer:lower() == "project might" then
-                    server = "EQ Might"
-                end
-            end
-            return server
+            return "Empty"
         end,
     },
     ['AssistList']                 = {

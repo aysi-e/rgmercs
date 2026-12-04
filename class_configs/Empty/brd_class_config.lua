@@ -11,7 +11,7 @@ local Targeting    = require("utils.targeting")
 
 
 local _ClassConfig = {
-    _version              = "ratquest - empty default config - must change",
+    _version              = "empty default config - must change",
     _author               = "Aysi",
     ['Modes']             = {
         'General',
@@ -128,12 +128,6 @@ local _ClassConfig = {
             
         },
         ['Emergency(Health)'] = {
-
-        },
-        ['Emergency(Aggro)']  = {
-
-        },
-        ['InstantRunBuff']    = {
 
         },
     },

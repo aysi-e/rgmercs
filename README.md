@@ -1,3 +1,22 @@
+## rgmercs fork for multiclass servers
+
+this fork makes minor changes to rgmercs to allow it to operate on multiclass servers.
+
+specifically:
+- it no longer resets your profile (because it thinks you changed personas) when your reported class changes
+- rgmercs could not memorize spells on multiclass servers due to various issues, so i changed the spell memorization code.
+- multiclass servers use extended target slots for your pets, which messed with rgmercs targetting.
+- i also took out a bunch of code regarding mercenaries.
+
+current quirks and issues:
+- everyone is a bard on multiclass servers. all of your class configs must be `brd_class_config.lua`.
+- you currently cannot directly reference spell names in rotations. you must define them in `[AbilitySets]` and use the ability set name. this is really awkward and should be fixed, especially because...
+- rgmercs configs are usually set up with multiple ranks/levels of the same spell line in `[AbilitySets]`. this does not currently work because a) the servers allow scribing spells above your current level and b) the client reports all your multiclass spells as level 255.
+
+original documentation follows...
+
+---
+
 <p align="center">
 <img width="256" height="379" alt="image" src="https://github.com/user-attachments/assets/d99e3638-b188-4c70-bf37-bd1ad740b7a8" />
 </p>
