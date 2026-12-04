@@ -39,15 +39,7 @@ function ClassLoader.getClassConfigFileName(class)
 end
 
 function ClassLoader.getFallbackClassConfigFolder()
-    local server = "Live"
-    if Core.OnEMU() then
-        if Globals.Constants.DefaultEmuServers:contains(Globals.CurServer) then
-            server = Globals.CurServer
-        elseif Globals.CurServer:lower() == "project might" then
-            server = "EQ Might"
-        end
-    end
-    return server
+    return "Empty"
 end
 
 ---@param class string # EQ Class ShortName

@@ -690,10 +690,8 @@ function Module:SetDynamicNames()
 end
 
 function Module:GetResolvedActionMapItem(item)
-    Logger.log_info('GetResolvedActionMapItem: %s', item)
-    Tables.PrintTable(self.ResolvedActionMap)
     local result = self.ResolvedActionMap[item]
-    Logger.log_info('GetResolvedActionMapItem: %s -> %s', item, result)
+    Logger.log_debug('GetResolvedActionMapItem: %s -> %s', item, result)
     return result
 end
 
@@ -970,7 +968,6 @@ function Module:SetCombatMode(mode)
         if Core.CanCharm() then Modules:ExecModule("Charm", "RefreshValidCharmAbilities") end
 
         if self.ClassConfig.SpellList then
-            Tables.PrintTable(self.ClassConfig.SpellList)
             local forceRepack = self.TempSettings.ForceRepackGems or not self.TempSettings.CombatModeSet
             self.TempSettings.ForceRepackGems = false
             self.SpellLoadOut, self.LoadOutName = Rotation.SetSpellLoadOutByPriority(self, self.ClassConfig.SpellList, forceRepack)

@@ -4,7 +4,7 @@ this fork makes minor changes to rgmercs to allow it to operate on multiclass se
 
 specifically:
 - it no longer resets your profile (because it thinks you changed personas) when your reported class changes
-- rgmercs could not memorize spells on multiclass servers due to various issues, so i changed the spell memorization code.
+- rgmercs could not memorize spells on multiclass servers due to various issues, so i changed the spell memorization code (adapted from TAC).
 - multiclass servers use extended target slots for your pets, which messed with rgmercs targetting.
 - i also took out a bunch of code regarding mercenaries.
 
