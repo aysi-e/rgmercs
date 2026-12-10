@@ -1952,6 +1952,17 @@ function Casting.UseEntry(entryType, name, targetId, opts)
     return Casting.UseSpell(name, targetId, opts.allowMem, opts.allowDead)
 end
 
+--- Is this spell a song?
+--- 
+--- A spell is a song if it uses one of the bard instrument types.
+--- 
+--- @param spell MQSpell the spell
+--- @return boolean isSong if this spell is a song
+function Casting.IsSong(spell)
+    local type = spell.Skill()
+    return type == "Percussion Instruments" or type == "Brass Instruments" or type == "Stringed Instruments" or type == "Wind Instruments" or type == "Sing"
+end
+
 --- Casts a spell on a target. Bards are routed to UseSong.
 --- @param spellName string The name of the spell to be used.
 --- @param targetId? number The ID of the target on which the spell will be cast.
@@ -1962,18 +1973,21 @@ end
 --- @return boolean|nil isGroup Returns true if the spell is a group-affecting target type.
 function Casting.UseSpell(spellName, targetId, bAllowMem, bAllowDead, retryCount)
     local me = mq.TLO.Me
-    if not targetId then targetId = mq.TLO.Target.ID() end
-    -- Immediately send bards to the song handler.
-    if me.Class.ShortName():lower() == "brd" then
-        return Casting.UseSong(spellName, targetId, bAllowMem, retryCount)
-    end
-
     local spell = mq.TLO.Spell(spellName)
+    
     if not spell() then
         Logger.log_error("\ayUseSpell(): \arCasting Failed: Somehow I tried to cast a spell That doesn't exist: %s",
             spellName)
         return false
     end
+
+    if not targetId then targetId = mq.TLO.Target.ID() end
+    -- Immediately send bards to the song handler.
+    if (Core.OnRat() and Casting.IsSong(spell)) or (not Core.OnRat() and me.Class.ShortName():lower() == "brd") then
+        Logger.log_info("UseSpell(): Routed cast of %s to UseSong()", spellName)
+        return Casting.UseSong(spellName, targetId, bAllowMem, retryCount)
+    end
+
     -- Check we actually have the spell -- Me.Book always needs to use RankName
     if not me.Book(spellName)() then
         Logger.log_error("\ayUseSpell(): \arCasting Failed: Somehow I tried to cast a spell I didn't know: %s", spellName)
@@ -2059,8 +2073,22 @@ function Casting.UseSpell(spellName, targetId, bAllowMem, bAllowDead, retryCount
 
     Casting.ActionPrep()
 
-    local oldTargetId = mq.TLO.Target.ID()
-    if not selfTargeted and targetId > 0 and targetId ~= oldTargetId then
+    local oldTarget = mq.TLO.Target
+    local oldTargetId = oldTarget.ID()
+    local useImpliedTarget = false
+    -- if we're casting a beneficial spell and our target is an aggressive npc...
+    if spell.Beneficial() and (oldTarget.Type() == "NPC" and oldTarget.Aggressive() and me.TargetOfTarget ~= nil) then
+        -- check if we actually want to cast it on its target
+        useImpliedTarget = me.TargetOfTarget.ID() == targetId
+    elseif not spell.Beneficial() and (oldTarget.Type() == "PC") and me.TargetOfTarget ~= nil then
+        useImpliedTarget = me.TargetOfTarget.Type == "NPC" and me.TargetOfTarget.ID == targetId
+    end
+
+    if useImpliedTarget then
+        Logger.log_info("\ayUseSpell(): \arCasting %s on %d - using implied target", spellName, targetId)
+    end
+    
+    if not useImpliedTarget and not selfTargeted and targetId > 0 and targetId ~= oldTargetId then
         if Config:GetSetting('StopAttackForPCs') and me.Combat() and (targetSpawn.Type() or ""):lower() == "pc" then -- don't use helper here, don't want fallback to current target
             Logger.log_debug("\awUseSpell():NOTICE:\ax Turning off autoattack to cast on a PC.")
             Core.DoCmd("/attack off")
@@ -2223,6 +2251,7 @@ function Casting.UseSong(songName, targetId, bAllowMem, retryCount)
                     cancel = true
                 end
                 if cancel then
+                    Core.DoCmd("/stopcast")
                     Core.DoCmd("/stopsong")
                     break
                 end

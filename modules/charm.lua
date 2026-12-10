@@ -161,7 +161,7 @@ Module.DefaultConfig                      = {
         Warning     = function()
             local charmSpell = Core.GetResolvedActionMapItem('CharmSpell')
             local spellMax = charmSpell and charmSpell() and charmSpell.MaxLevel() or 0
-            if spellMax > 0 and Config:GetSetting('CharmMaxLevel') > spellMax then
+            if spellMax > 0 and Config:GetSetting('CharmMaxLevel') > spellMax + 5 then
                 return true, string.format("Warning: Charm Max Level (%d) is above your charm spell's max (%d) - mobs over %d can't be charmed.",
                     Config:GetSetting('CharmMaxLevel'), spellMax, spellMax)
             end

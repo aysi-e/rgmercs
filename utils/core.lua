@@ -188,6 +188,12 @@ function Core.OnEMU()
     return Globals.BuildType:lower() == "emu"
 end
 
+--- Returns true if the current server is ratquest.
+---@return boolean True if connected to ratquest.
+function Core.OnRat()
+    return Globals.CurServer:lower() == "ratquest"
+end
+
 --- Returns true if the current server is Project Lazarus.
 ---@return boolean True if connected to Project Lazarus.
 function Core.OnLaz()
@@ -610,7 +616,7 @@ end
 ---@param action string Action key from the class rotation table.
 ---@return any The resolved action entry, or nil if not found.
 function Core.GetResolvedActionMapItem(action)
-    Logger.log_info("Attempting to resolve action: %s", action)
+    Logger.log_debug("Attempting to resolve action: %s", action)
     return Modules:ExecModule("Class", "GetResolvedActionMapItem", action)
 end
 

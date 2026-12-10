@@ -22,7 +22,7 @@ Module.NamedList       = {}
 Module.LastNamedCheck  = 0
 Module.LastRenderTime  = 0
 
-Module.DefSpawnList    = Core.OnMight() and require('spawnlist.eqmight') or Core.OnLaz() and require('spawnlist.lazarus') or require('spawnlist.live')
+Module.DefSpawnList    = Core.OnRat() and require('spawnlist.rat') or Core.OnMight() and require('spawnlist.eqmight') or Core.OnLaz() and require('spawnlist.lazarus') or require('spawnlist.live')
 
 Module.FlagOrder       = {
     { kind = "named", value = true,   label = "Named",       section = "Targeting", },
